@@ -99,6 +99,22 @@ public class CarView extends JFrame {
             carC.gas(gasAmount);
         });
 
+        leftButton.addActionListener(e -> {
+            carC.turnLeft();
+        });
+
+        rightButton.addActionListener(e -> {
+            carC.turnRight();
+        });
+
+        brakeButton.addActionListener(e -> {
+            carC.brake(gasAmount);
+        });
+
+
+
+
+
         // Make the panel layout more compact
         this.pack();
 
