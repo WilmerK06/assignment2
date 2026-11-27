@@ -20,8 +20,8 @@ public class DrawPanel extends JPanel {
     void moveit(int x, int y, int a, int b) {
         volvoPoint.x = x;
         volvoPoint.y = y;
-        saabPoint.x = a;
-        saabPoint.y = b;
+        saabPoint.x = x + 50;
+        saabPoint.y = b + 100;
     }
 
     // Initializes the panel and reads the images

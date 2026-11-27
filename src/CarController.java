@@ -38,6 +38,7 @@ public class CarController {
                 int x = (int) Math.round(car.getPoint().getX());
                 int y = (int) Math.round(car.getPoint().getY());
                 // repaint() calls the paintComponent method of the panel
+                frame.drawPanel.moveit(x , y, x,y);
                 frame.drawPanel.revalidate();
                 frame.drawPanel.repaint();
             }
