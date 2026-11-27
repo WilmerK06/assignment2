@@ -110,7 +110,12 @@ public class CarView extends JFrame {
         brakeButton.addActionListener(e -> {
             carC.brake(gasAmount);
         });
-
+        stopButton.addActionListener(e -> {
+            carC.stopAllCars();
+        });
+        startButton.addActionListener(e -> {
+            carC.startAllCars();
+        });
 
 
 

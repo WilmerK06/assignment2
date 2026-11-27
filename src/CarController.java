@@ -1,6 +1,8 @@
 import javax.swing.*;
+import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.geom.Point2D;
 import java.util.ArrayList;
 
 /*
@@ -35,12 +37,23 @@ public class CarController {
                 car.move();
                 int x = (int) Math.round(car.getPoint().getX());
                 int y = (int) Math.round(car.getPoint().getY());
-                frame.drawPanel.moveit(x, y);
                 // repaint() calls the paintComponent method of the panel
                 frame.drawPanel.revalidate();
                 frame.drawPanel.repaint();
             }
 
+            for (Car car : cars) {
+                boolean isOutofBoundsPosX = car.getPoint().getX() > 800;
+                boolean isOutofBoundsNegX = car.getPoint().getX() < 0;
+
+                boolean isOutofBoundsPosY = car.getPoint().getY() > 560;
+                boolean isOutofBoundsNegY = car.getPoint().getY() < 0;
+
+                if (isOutofBoundsPosX | isOutofBoundsNegX | isOutofBoundsPosY | isOutofBoundsNegY) {
+                    car.turnLeft();
+                    car.turnLeft();
+                }
+            }
         }
     }
 
@@ -62,11 +75,21 @@ public class CarController {
             car.turnRight();
         }
     }
-    //Check this later
+
     void brake(int amount) {
         double brake = (amount / 100.0);
         for(Car car : cars) {
             car.brake(brake);
+        }
+    }
+    void stopAllCars(){
+        for(Car car : cars){
+            car.stopEngine();
+        }
+    }
+    void startAllCars(){
+        for (Car car : cars){
+            car.startEngine();
         }
     }
 }
