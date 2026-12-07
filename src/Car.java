@@ -12,7 +12,7 @@ abstract class Car implements Movable {
     // Used in movable implementation
     private double angle = (Math.PI / 2); // Angle that car is facing (lower value than the initialized value will turn it to the right and a higher value will turn it to the left)
     private final double turnIncrement = (Math.PI / 2); // Default turn radius setting is 90 degrees
-    private final Point2D.Double position = new Point2D.Double(0, 0);
+    public final Point2D.Double position = new Point2D.Double(0, 0);
 
     public Car(int nrDoors, Color color, double enginePower, String modelName) {
         this.nrDoors = nrDoors;
@@ -100,3 +100,4 @@ abstract class Car implements Movable {
         return position;
     }
 }
+

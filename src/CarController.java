@@ -2,7 +2,6 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.awt.geom.Point2D;
 import java.util.ArrayList;
 
 /*
@@ -35,19 +34,21 @@ public class CarController {
 
             for (Car car : cars) {
                 car.move();
-                int x = (int) Math.round(car.getPoint().getX());
-                int y = (int) Math.round(car.getPoint().getY());
                 // repaint() calls the paintComponent method of the panel
-                frame.drawPanel.moveit(x , y, x,y);
+                frame.drawPanel.moveit(
+                        (int) cars.get(0).getPoint().getX(),
+                        (int) cars.get(0).getPoint().getY(),
+                        (int) cars.get(1).getPoint().getX(),
+                        (int) cars.get(1).getPoint().getY());
                 frame.drawPanel.revalidate();
                 frame.drawPanel.repaint();
             }
 
             for (Car car : cars) {
-                boolean isOutofBoundsPosX = car.getPoint().getX() > 800;
+                boolean isOutofBoundsPosX = car.getPoint().getX() > 700;
                 boolean isOutofBoundsNegX = car.getPoint().getX() < 0;
 
-                boolean isOutofBoundsPosY = car.getPoint().getY() > 560;
+                boolean isOutofBoundsPosY = car.getPoint().getY() > 500;
                 boolean isOutofBoundsNegY = car.getPoint().getY() < 0;
 
                 if (isOutofBoundsPosX | isOutofBoundsNegX | isOutofBoundsPosY | isOutofBoundsNegY) {

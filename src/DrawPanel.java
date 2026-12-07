@@ -12,16 +12,14 @@ public class DrawPanel extends JPanel {
     BufferedImage saabImage;
     // To keep track of a single car's position
     Point volvoPoint = new Point(50,50);
-
-
-    Point saabPoint = new Point(200, 200);
+    Point saabPoint = new Point(50, 50);
 
     // TODO: Make this general for all cars
-    void moveit(int x, int y, int a, int b) {
-        volvoPoint.x = x;
-        volvoPoint.y = y;
-        saabPoint.x = x + 50;
-        saabPoint.y = b + 100;
+    void moveit(int volvoX, int volvoY, int saabX, int saabY) {
+        volvoPoint.x = volvoX;
+        volvoPoint.y = volvoY;
+        saabPoint.x = saabX;
+        saabPoint.y = saabY;
     }
 
     // Initializes the panel and reads the images
