@@ -94,4 +94,18 @@ public class CarController {
             car.startEngine();
         }
     }
+    void turboOn(){
+        for (Car car : cars){
+            if (car instanceof Saab95) {
+                ((Saab95) car).setTurboOn();
+            }
+        }
+    }
+    void turboOff(){
+        for (Car car : cars){
+            if (car instanceof Saab95) {
+                ((Saab95) car).setTurboOff();
+            }
+        }
+    }
 }

@@ -80,6 +80,12 @@ abstract class Car implements Movable {
         }
     }
 
+    public void turboOn(boolean status) {
+        if(status == true) {
+
+        }
+    }
+
     /*
     MOVABLE IMPLEMENTATION
     */

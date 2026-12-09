@@ -116,6 +116,13 @@ public class CarView extends JFrame {
         startButton.addActionListener(e -> {
             carC.startAllCars();
         });
+        turboOnButton.addActionListener(e -> {
+            carC.turboOn();
+        });
+        turboOffButton.addActionListener(e -> {
+            carC.turboOff();
+        });
+
 
 
 
