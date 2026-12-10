@@ -9,7 +9,7 @@ import java.awt.*;
  * TODO: Write more actionListeners and wire the rest of the buttons
  **/
 
-public class CarView extends JFrame {
+public class CarView extends JFrame implements UpdateObserver{
     public static final int X = 800;
     public static final int Y = 800;
     CarController carC;
@@ -37,13 +37,16 @@ public class CarView extends JFrame {
     JButton removeCarButton= new JButton("Remove car");
 
     // Constructor
-    public CarView(String framename, CarController cc) {
+    public CarView(String framename, CarController cc, CarModel model) {
         this.carC = cc;
-        this.drawPanel = new DrawPanel(carC.getCars(), X, Y - 240);
+        this.drawPanel = new DrawPanel(model, X, Y - 240);
+        model.addObserver(this);
         initComponents(framename);
-
     }
-
+    @Override
+    public void onUpdated(){
+        drawPanel.repaint();
+    }
     // Sets everything in place and fits everything
     // TODO: Take a good look and make sure you understand (roughly) how these methods and components work
     private void initComponents(String title) {
@@ -128,7 +131,6 @@ public class CarView extends JFrame {
         });
         removeCarButton.addActionListener(e -> {
             carC.removeLastCar();
-            drawPanel.repaint();
         });
 
 

@@ -1,6 +1,5 @@
 import java.awt.*;
 import java.awt.geom.Point2D;
-import java.awt.image.BufferedImage;
 import java.lang.Math;
 
 abstract class Car implements Movable {
@@ -40,7 +39,6 @@ abstract class Car implements Movable {
     public String getModelName() {
         return modelName;
     }
-    public abstract BufferedImage getImage();
 
     public void setColor(Color clr) {
         color = clr;

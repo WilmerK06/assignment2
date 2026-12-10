@@ -1,7 +1,5 @@
-import javax.imageio.ImageIO;
+
 import java.awt.*;
-import java.awt.image.BufferedImage;
-import java.io.IOException;
 
 public class Saab95 extends Car{
 
@@ -25,16 +23,4 @@ public class Saab95 extends Car{
         if(turboOn) turbo = 1.3;
         return this.getEnginePower() * 0.01 * turbo;
     }
-    private BufferedImage image;
-
-    @Override
-    public BufferedImage getImage() {
-        try {
-            image = ImageIO.read(DrawPanel.class.getResourceAsStream("pics/Saab95.jpg"));
-        } catch (IOException ex) {
-            ex.printStackTrace();
-        }
-        return image;
-    }
-
 }

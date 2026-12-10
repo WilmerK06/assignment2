@@ -1,8 +1,5 @@
-import javax.imageio.ImageIO;
-import java.awt.*;
-import java.awt.image.BufferedImage;
-import java.io.IOException;
 
+import java.awt.*;
 
 public class Volvo240 extends Car{
 
@@ -14,17 +11,6 @@ public class Volvo240 extends Car{
     @Override
     protected double speedFactor() {
         return this.getEnginePower() * 0.01 * trimFactor;
-    }
-    private BufferedImage image;
-
-    @Override
-    public BufferedImage getImage() {
-        try {
-            image = ImageIO.read(DrawPanel.class.getResourceAsStream("pics/Volvo240.jpg"));
-        } catch (IOException ex) {
-            ex.printStackTrace();
-        }
-        return image;
     }
 
 }

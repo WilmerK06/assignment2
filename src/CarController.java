@@ -12,40 +12,17 @@ import java.util.Random;
  */
 
 public class CarController {
-    public ArrayList<Car> getCars() {
-        return cars;
-    }
-    public void addCar(Car car) {
-        cars.add(car);
-    }
-
-    public void addRandomCar() {
-        if (cars.size() < 10) {
-            int randomNum = (int) (Math.random() * 2);
-            Car car = switch (randomNum) {
-                case 0 -> new Saab95();
-                case 1 -> new Volvo240();
-                default -> throw new IllegalStateException("Unexcpected value: " + randomNum);
-            };
-            cars.add(car);
-        }
-    }
-    public void removeLastCar() {
-        if (!cars.isEmpty()) {
-            cars.removeLast();
-        }
-    }
-
+    private CarModel model;
     // The delay (ms) corresponds to 20 updates/second (hz)
     private final int delay = 50;
     // The timer is started with a listener (see below) that executes the statements
     // each step between delays.
     private Timer timer = new Timer(delay, new TimerListener());
 
+    public CarController(CarModel model) {
+        this.model = model;
+    }
     // The frame that represents this instance View of the MVC pattern
-    CarView frame;
-    // TODO A list of cars, modify if needed
-    ArrayList<Car> cars = new ArrayList<>();
 
     public void startTimer() {
         this.timer.start();
@@ -56,81 +33,39 @@ public class CarController {
      */
     private class TimerListener implements ActionListener {
         public void actionPerformed(ActionEvent e) {
-
-            for (Car car : cars) {
-                car.move();
-                // repaint() calls the paintComponent method of the panel
-                //frame.drawPanel.moveit(
-                        //(int) cars.get(0).getPoint().getX(),
-                        //(int) cars.get(0).getPoint().getY(),
-                        //(int) cars.get(1).getPoint().getX(),
-                        //(int) cars.get(1).getPoint().getY());
-                frame.drawPanel.revalidate();
-                frame.drawPanel.repaint();
-            }
-
-            for (Car car : cars) {
-                boolean isOutofBoundsPosX = car.getPoint().getX() > 700;
-                boolean isOutofBoundsNegX = car.getPoint().getX() < 0;
-
-                boolean isOutofBoundsPosY = car.getPoint().getY() > 500;
-                boolean isOutofBoundsNegY = car.getPoint().getY() < 0;
-
-                if (isOutofBoundsPosX | isOutofBoundsNegX | isOutofBoundsPosY | isOutofBoundsNegY) {
-                    car.turnLeft();
-                    car.turnLeft();
-                }
-            }
+            model.updateWorld();
         }
     }
 
     void gas(int amount) {
-
-        double gas = ((double) amount) / 100;
-        for (Car car : cars) {
-            car.gas(gas);
-        }
-
+        model.gas(amount / 100.0);
     }
     void turnLeft() {
-        for (Car car : cars) {
-            car.turnLeft();
-        }
+        model.turnLeft();
     }
     void turnRight() {
-        for (Car car : cars) {
-            car.turnRight();
-        }
+        model.turnRight();
     }
 
     void brake(int amount) {
-        double brake = (amount / 100.0);
-        for(Car car : cars) {
-            car.brake(brake);
-        }
+        model.brake(amount / 100.0);
     }
     void stopAllCars(){
-        for(Car car : cars){
-            car.stopEngine();
-        }
+        model.stopAllCars();
     }
     void startAllCars(){
-        for (Car car : cars){
-            car.startEngine();
-        }
+        model.startAllCars();
     }
     void turboOn(){
-        for (Car car : cars){
-            if (car instanceof Saab95) {
-                ((Saab95) car).setTurboOn();
-            }
-        }
+        model.turboOn();
     }
     void turboOff(){
-        for (Car car : cars){
-            if (car instanceof Saab95) {
-                ((Saab95) car).setTurboOff();
-            }
-        }
+        model.turboOff();
+    }
+    void addRandomCar(){
+        model.addRandomCar();
+    }
+    void removeLastCar(){
+        model.removeLastCar();
     }
 }
