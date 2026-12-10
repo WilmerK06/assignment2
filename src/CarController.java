@@ -3,10 +3,11 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
+import java.util.Random;
 
 /*
  * This class represents the Controller part in the MVC pattern.
- * Its responsibilities are to listen to the View and responds in a appropriate manner by
+ * Its responsibilities are to listen to the View and responds in an appropriate manner by
  * modifying the model state and the updating the view.
  */
 
@@ -16,6 +17,23 @@ public class CarController {
     }
     public void addCar(Car car) {
         cars.add(car);
+    }
+
+    public void addRandomCar() {
+        if (cars.size() < 10) {
+            int randomNum = (int) (Math.random() * 2);
+            Car car = switch (randomNum) {
+                case 0 -> new Saab95();
+                case 1 -> new Volvo240();
+                default -> throw new IllegalStateException("Unexcpected value: " + randomNum);
+            };
+            cars.add(car);
+        }
+    }
+    public void removeLastCar() {
+        if (!cars.isEmpty()) {
+            cars.removeLast();
+        }
     }
 
     // The delay (ms) corresponds to 20 updates/second (hz)
