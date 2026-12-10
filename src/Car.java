@@ -1,5 +1,6 @@
 import java.awt.*;
 import java.awt.geom.Point2D;
+import java.awt.image.BufferedImage;
 import java.lang.Math;
 
 abstract class Car implements Movable {
@@ -13,6 +14,7 @@ abstract class Car implements Movable {
     private double angle = (Math.PI / 2); // Angle that car is facing (lower value than the initialized value will turn it to the right and a higher value will turn it to the left)
     private final double turnIncrement = (Math.PI / 2); // Default turn radius setting is 90 degrees
     public final Point2D.Double position = new Point2D.Double(0, 0);
+
 
     public Car(int nrDoors, Color color, double enginePower, String modelName) {
         this.nrDoors = nrDoors;
@@ -38,6 +40,7 @@ abstract class Car implements Movable {
     public String getModelName() {
         return modelName;
     }
+    public abstract BufferedImage getImage();
 
     public void setColor(Color clr) {
         color = clr;
@@ -50,7 +53,7 @@ abstract class Car implements Movable {
         currentSpeed = 0;
     }
 
-    abstract double speedFactor();
+    protected abstract double speedFactor();
 
     private void incrementSpeed(double amount) {
         currentSpeed = getCurrentSpeed() + speedFactor() * amount;
@@ -105,5 +108,6 @@ abstract class Car implements Movable {
     public Point2D.Double getPoint() {
         return position;
     }
+
 }
 

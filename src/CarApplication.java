@@ -8,8 +8,8 @@ void main() {
     volvo.position.setLocation(0, 0);
     saab.position.setLocation(100, 0);
 
-    cc.cars.add(volvo);
-    cc.cars.add(saab);
+    cc.addCar(volvo);
+    cc.addCar(saab);
     // Start a new view and send a reference to the controller
     cc.frame = new CarView("CarSim 1.0", cc);
     cc.startTimer();

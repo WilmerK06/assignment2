@@ -11,6 +11,13 @@ import java.util.ArrayList;
  */
 
 public class CarController {
+    public ArrayList<Car> getCars() {
+        return cars;
+    }
+    public void addCar(Car car) {
+        cars.add(car);
+    }
+
     // The delay (ms) corresponds to 20 updates/second (hz)
     private final int delay = 50;
     // The timer is started with a listener (see below) that executes the statements
@@ -35,11 +42,11 @@ public class CarController {
             for (Car car : cars) {
                 car.move();
                 // repaint() calls the paintComponent method of the panel
-                frame.drawPanel.moveit(
-                        (int) cars.get(0).getPoint().getX(),
-                        (int) cars.get(0).getPoint().getY(),
-                        (int) cars.get(1).getPoint().getX(),
-                        (int) cars.get(1).getPoint().getY());
+                //frame.drawPanel.moveit(
+                        //(int) cars.get(0).getPoint().getX(),
+                        //(int) cars.get(0).getPoint().getY(),
+                        //(int) cars.get(1).getPoint().getX(),
+                        //(int) cars.get(1).getPoint().getY());
                 frame.drawPanel.revalidate();
                 frame.drawPanel.repaint();
             }

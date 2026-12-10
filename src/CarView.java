@@ -1,9 +1,5 @@
 import javax.swing.*;
-import javax.swing.event.ChangeEvent;
-import javax.swing.event.ChangeListener;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 
 /**
  * This class represents the full view of the MVC pattern of your car simulator.
@@ -16,11 +12,9 @@ import java.awt.event.ActionListener;
 public class CarView extends JFrame {
     public static final int X = 800;
     public static final int Y = 800;
-
-    // The controller member
     CarController carC;
+    DrawPanel drawPanel;
 
-    DrawPanel drawPanel = new DrawPanel(X, Y-240);
 
     JPanel controlPanel = new JPanel();
 
@@ -42,7 +36,9 @@ public class CarView extends JFrame {
     // Constructor
     public CarView(String framename, CarController cc) {
         this.carC = cc;
+        this.drawPanel = new DrawPanel(carC.getCars(), X, Y - 240);
         initComponents(framename);
+
     }
 
     // Sets everything in place and fits everything
