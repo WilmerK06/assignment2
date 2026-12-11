@@ -24,11 +24,12 @@ public class CarModel {
     public void addRandomCar() {
         if (cars.size() < 10) {
             int randomNum = (int) (Math.random() * 2);
-            Car car = switch (randomNum) {
-                case 0 -> new Saab95();
-                case 1 -> new Volvo240();
+            String carString = switch (randomNum) {
+                case 0 -> "Saab95";
+                case 1 -> "Volvo240";
                 default -> throw new IllegalStateException("Unexcpected value: " + randomNum);
             };
+            Car car = CarFactory.createCar(carString);
             cars.add(car);
         }
     }
